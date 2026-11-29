@@ -48,38 +48,6 @@ CREATE INDEX IF NOT EXISTS dog_licenses_zipcode_idx ON dog_licenses (zipcode);
 CREATE INDEX IF NOT EXISTS dog_licenses_breed_name_idx ON dog_licenses (breed_name);
 CREATE INDEX IF NOT EXISTS dog_licenses_extract_year_idx ON dog_licenses (extract_year);
 
-CREATE TABLE IF NOT EXISTS dog_bites (
-    dog_bite_id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-    unique_id text NOT NULL,
-    date_of_bite date NOT NULL,
-    species text,
-    breed text,
-    age text,
-    gender text,
-    spay_neuter boolean,
-    borough text,
-    zipcode text,
-    source_file text NOT NULL,
-    imported_at timestamptz NOT NULL DEFAULT now()
-);
-
-CREATE INDEX IF NOT EXISTS dog_bites_unique_id_idx ON dog_bites (unique_id);
-CREATE INDEX IF NOT EXISTS dog_bites_date_of_bite_idx ON dog_bites (date_of_bite);
-CREATE INDEX IF NOT EXISTS dog_bites_borough_idx ON dog_bites (borough);
-CREATE INDEX IF NOT EXISTS dog_bites_zipcode_idx ON dog_bites (zipcode);
-CREATE INDEX IF NOT EXISTS dog_bites_breed_idx ON dog_bites (breed);
-
-CREATE TABLE IF NOT EXISTS walk_to_park_service_areas (
-    walk_area_id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-    area text NOT NULL,
-    geometry geometry(MultiPolygon, 4326) NOT NULL,
-    source_file text NOT NULL,
-    imported_at timestamptz NOT NULL DEFAULT now()
-);
-
-CREATE INDEX IF NOT EXISTS walk_to_park_service_areas_geometry_gix
-    ON walk_to_park_service_areas USING gist (geometry);
-
 CREATE TABLE IF NOT EXISTS nta_2020 (
     nta_id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     borocode smallint NOT NULL,
@@ -127,27 +95,6 @@ CREATE INDEX IF NOT EXISTS parks_recreation_geometry_gix ON parks_recreation USI
 CREATE INDEX IF NOT EXISTS parks_recreation_gis_property_number_idx ON parks_recreation (gis_property_number);
 CREATE INDEX IF NOT EXISTS parks_recreation_borough_idx ON parks_recreation (borough);
 CREATE INDEX IF NOT EXISTS parks_recreation_category_idx ON parks_recreation (recreation_category);
-
-CREATE TABLE IF NOT EXISTS park_inspection_inventory (
-    inventory_id integer PRIMARY KEY,
-    property_id text NOT NULL,
-    feature text NOT NULL,
-    feature_type text NOT NULL,
-    category text,
-    sub_category text,
-    source_file text NOT NULL,
-    imported_at timestamptz NOT NULL DEFAULT now(),
-    updated_at timestamptz NOT NULL DEFAULT now()
-);
-
-CREATE INDEX IF NOT EXISTS park_inspection_inventory_property_idx
-    ON park_inspection_inventory (property_id);
-CREATE INDEX IF NOT EXISTS park_inspection_inventory_feature_idx
-    ON park_inspection_inventory (feature);
-CREATE INDEX IF NOT EXISTS park_inspection_inventory_type_idx
-    ON park_inspection_inventory (feature_type);
-CREATE INDEX IF NOT EXISTS park_inspection_inventory_category_idx
-    ON park_inspection_inventory (category);
 
 CREATE TABLE IF NOT EXISTS data_imports (
     import_id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
