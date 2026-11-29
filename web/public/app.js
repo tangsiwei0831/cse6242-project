@@ -594,10 +594,8 @@ init();
         if (current.version > version) window.location.reload();
         version = current.version;
       } catch (_error) {
-        // The server may be briefly unavailable while Node restarts.
       }
     }, 800);
   } catch (_error) {
-    // Live reload is optional and should never affect the map.
   }
 }());
